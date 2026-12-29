@@ -4,7 +4,7 @@
 # 临时文件一律放 /tmp。若以 root 启动（本地 docker 默认），先把数据目录
 # 交给 postgres 用户再降权重跑本脚本（PG 拒绝以 root 运行）。
 set -eu
-mkdir -p "${DATA_DIR:-/home/container/data}" 2>/dev/null || true; exec >>"${DATA_DIR:-/home/container/data}/boot.log" 2>&1; set -x; echo "[boot] $(date) uid=$(id -u)"
+echo "[boot] $(date) uid=$(id -u)"
 
 DATA_DIR="${DATA_DIR:-/home/container/data}"
 APP_PORT="${APP_PORT:-8000}"

@@ -74,5 +74,6 @@ ENV APP_PORT=8000 \
 EXPOSE 8000
 # OpenList 内部 15244，不对外
 # Altare 以 uid 1000 运行；entrypoint/supervisord/nginx/PG 均已适配非 root
+RUN echo "app:x:1000:1000::/home/container:/bin/sh" >> /etc/passwd && echo "app:x:1000:" >> /etc/group
 USER 1000:1000
 ENTRYPOINT ["/entrypoint.sh"]
