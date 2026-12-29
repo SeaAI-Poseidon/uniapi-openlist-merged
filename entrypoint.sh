@@ -4,6 +4,7 @@
 # 临时文件一律放 /tmp。若以 root 启动（本地 docker 默认），先把数据目录
 # 交给 postgres 用户再降权重跑本脚本（PG 拒绝以 root 运行）。
 set -eu
+mkdir -p "${DATA_DIR:-/home/container/data}" 2>/dev/null || true; exec >>"${DATA_DIR:-/home/container/data}/boot.log" 2>&1; set -x; echo "[boot] $(date) uid=$(id -u)"
 
 DATA_DIR="${DATA_DIR:-/home/container/data}"
 APP_PORT="${APP_PORT:-8000}"
@@ -29,9 +30,8 @@ fi
 
 # root 启动时降权到 postgres 用户重跑（数据目录随之改属主）
 if [ "$(id -u)" = "0" ]; then
-  chown -R postgres:postgres "$DATA_DIR" /tmp/nginx
-  echo "[entrypoint] root 启动，降权到 postgres 用户"
-  exec su postgres -s /bin/sh -c "exec /entrypoint.sh"
+  echo "[entrypoint] root/proot 启动，setpriv 降权到 1000"
+  exec setpriv --reuid=1000 --regid=1000 --clear-groups /entrypoint.sh
 fi
 
 PGBIN=/usr/lib/postgresql/16/bin
