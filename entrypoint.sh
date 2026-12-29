@@ -62,6 +62,7 @@ export CONTROL_DATABASE_URL="postgres://console:${POSTGRES_PASSWORD}@127.0.0.1:5
 
 # OpenList 配置：子路径 site_url + 内部端口（已有 config 只改这两项，不动存储/账号）
 export OPENLIST_ADMIN_PASSWORD="${OPENLIST_ADMIN_PASSWORD:-}"
+/usr/local/bin/openlist admin set "$OPENLIST_ADMIN_PASSWORD" --data "$DATA_DIR/openlist" || true
 node /app/patch-openlist.mjs "$DATA_DIR/openlist/config.json" "${PUBLIC_ORIGIN%/}/openlist" 15244
 
 # nginx 配置注入对外端口（写 /tmp，非 root 可写）
