@@ -1,0 +1,30 @@
+# 占位模板：Key 值哥自己填，或从 CL 备份 api.yaml.bak-before-goodnotes 整文件迁移（不要经聊天传值）。
+providers:
+  - provider: modelscope
+    base_url: https://api-inference.modelscope.cn/v1
+    api: REPLACE_WITH_MODELSCOPE_KEY
+    # model 省略则自动拉取 /v1/models；哥原配置有 112 个模型清单，迁移时整文件覆盖即可
+  - provider: agnes-intl
+    base_url: https://apihub.agnes-ai.com/v1
+    api:
+      - REPLACE_WITH_AGNES_INTL_KEY_1
+      - REPLACE_WITH_AGNES_INTL_KEY_2
+      - REPLACE_WITH_AGNES_INTL_KEY_3
+    model:
+      - agnes-3.0-flash
+      - agnes-image-2.1-flash
+  - provider: agnes-cn
+    base_url: https://api.agnes-ai.cn/v1
+    api:
+      - REPLACE_WITH_AGNES_CN_KEY_1
+      - REPLACE_WITH_AGNES_CN_KEY_2
+      - REPLACE_WITH_AGNES_CN_KEY_3
+    model:
+      - agnes-3.0-flash
+      - agnes-image-2.1-flash
+api_keys:
+  - api: REPLACE_WITH_SK_UNI_KEY
+    model:
+      - modelscope/*
+      - agnes-intl/*
+      - agnes-cn/*
