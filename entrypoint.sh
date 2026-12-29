@@ -48,8 +48,12 @@ if [ ! -s "$PGDATA/PG_VERSION" ]; then
   rm -f "$PWFILE"
   # 临时起 PG 建库
   "$PGBIN/pg_ctl" -D "$PGDATA" -o "-c listen_addresses=127.0.0.1 -k /tmp" -w start
-  "$PGBIN/createdb" -h 127.0.0.1 -U console console || true
+  PGPASSWORD="$POSTGRES_PASSWORD" "$PGBIN/createdb" -h 127.0.0.1 -U console console || true
   "$PGBIN/pg_ctl" -D "$PGDATA" -w stop
+else
+  "$PGBIN/pg_ctl" -D "$PGDATA" -o "-c listen_addresses=127.0.0.1 -k /tmp" -w start || true
+  PGPASSWORD="$POSTGRES_PASSWORD" "$PGBIN/createdb" -h 127.0.0.1 -U console console || true
+  "$PGBIN/pg_ctl" -D "$PGDATA" -w stop || true
 fi
 chmod 700 "$PGDATA" || true
 
